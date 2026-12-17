@@ -24,7 +24,14 @@ export default async function apiCall({
   timeout = 10000,
 }) {
   try {
-    const token = localStorage.getItem("token");
+    let token = localStorage.getItem("token");
+    if (token) {
+      try {
+        token = JSON.parse(token);
+      } catch {
+        // plain string
+      }
+    }
 
     // Set default headers
     const defaultHeaders = {};
@@ -49,6 +56,7 @@ export default async function apiCall({
       data: body,
       headers: finalHeaders,
       timeout,
+      withCredentials: true,
     });
 
     return response;

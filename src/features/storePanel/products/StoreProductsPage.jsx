@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Plus, Search, AlertCircle } from 'lucide-react';
-import VendorLayout from '../VendorLayout';
 import { useProducts } from './hooks/useProducts';
 import ProductTable from './components/ProductTable';
 import ProductFormDrawer from './components/ProductFormDrawer';
@@ -23,7 +22,7 @@ const StoreProductsPage = () => {
   const [editingProduct, setEditingProduct] = useState(null);
 
   return (
-    <VendorLayout>
+    <>
       <div className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -72,7 +71,6 @@ const StoreProductsPage = () => {
             setDrawerOpen(true);
           }}
           onDelete={deleteProduct}
-          onToggle={toggleAvailability}
         />
       </div>
 
@@ -84,7 +82,7 @@ const StoreProductsPage = () => {
         onCreate={createProduct}
         onUpdate={updateProduct}
       />
-    </VendorLayout>
+    </>
   );
 };
 

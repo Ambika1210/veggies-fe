@@ -1,12 +1,14 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import StoreDashboardPage from './features/storePanel/StoreDashboardPage';
+import VendorLayout from './features/storePanel/core/VendorLayout';
+import StoreDashboardPage from './features/storePanel/dashboard/StoreDashboardPage';
 import StoreProductsPage from './features/storePanel/products/StoreProductsPage';
 import LoginPage from './features/auth/pages/LoginPage';
 import StoreManagementPage from './features/superAdmin/storeManagement/StoreManagementPage';
 import Unauthorised from './utils/Unauthorised';
 import ProtectedRoute from './components/ProtectedRoute';
 import { ToastProvider } from './components/ui/ToastContext';
+import StoreOrdersPage from "./features/storePanel/orders/StoreOrdersPage"
 
 function App() {
   return (
@@ -29,21 +31,16 @@ function App() {
 
           {/* Store Panel (Client) */}
           <Route
-            path="/vendor-dashboard"
             element={
               <ProtectedRoute allowedRole={["ADMIN", "SUPER_ADMIN"]}>
-                <StoreDashboardPage />
+                <VendorLayout />
               </ProtectedRoute>
             }
-          />
-          <Route
-            path="/vendor-products"
-            element={
-              <ProtectedRoute allowedRole={["ADMIN", "SUPER_ADMIN"]}>
-                <StoreProductsPage />
-              </ProtectedRoute>
-            }
-          />
+          >
+            <Route path="/vendor-dashboard" element={<StoreDashboardPage />} />
+            <Route path="/vendor-products" element={<StoreProductsPage />} />
+            <Route path="/store-orders" element={<StoreOrdersPage />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </ToastProvider>

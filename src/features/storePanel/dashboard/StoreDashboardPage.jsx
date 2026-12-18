@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Store, MapPin, Phone } from 'lucide-react';
-import VendorLayout from './VendorLayout';
 
-const VendorDashboardPage = () => {
+const StoreDashboardPage = () => {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
@@ -17,7 +16,6 @@ const VendorDashboardPage = () => {
   const vendor = user?.vendor;
 
   return (
-    <VendorLayout>
       <div className="space-y-6">
         <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
           <div className="flex items-center gap-3">
@@ -26,11 +24,8 @@ const VendorDashboardPage = () => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-[#0F172A]">
-                {vendor?.store_name || 'Vendor Dashboard'}
+                Welcome to {vendor?.store_name || 'Store Panel'}
               </h2>
-              <p className="text-xs text-slate-500">
-                Vendor ID: #{user?.vendor_id || vendor?.id || '—'}
-              </p>
             </div>
           </div>
 
@@ -56,8 +51,7 @@ const VendorDashboardPage = () => {
           )}
         </div>
       </div>
-    </VendorLayout>
   );
 };
 
-export default VendorDashboardPage;
+export default StoreDashboardPage;

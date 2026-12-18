@@ -1,7 +1,7 @@
 import React from 'react';
 import { Package, Edit2, Trash2, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 
-const ProductTable = ({ products, loading, onEdit, onDelete, onToggle }) => {
+const ProductTable = ({ products, loading, onEdit, onDelete }) => {
   return (
     <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
@@ -55,9 +55,8 @@ const ProductTable = ({ products, loading, onEdit, onDelete, onToggle }) => {
                     {p.stock_quantity ?? 0} {p.unit || 'kg'}
                   </td>
                   <td className="py-3.5 px-4">
-                    <button
-                      onClick={() => onToggle(p)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition ${
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${
                         p.is_available
                           ? 'bg-[#F0FDF4] text-[#15803D] border border-emerald-200'
                           : 'bg-rose-50 text-rose-700 border border-rose-200'
@@ -74,7 +73,7 @@ const ProductTable = ({ products, loading, onEdit, onDelete, onToggle }) => {
                           <span>Out of Stock</span>
                         </>
                       )}
-                    </button>
+                    </span>
                   </td>
                   <td className="py-3.5 px-4 text-right">
                     <div className="inline-flex items-center gap-2">
